@@ -1,0 +1,44 @@
+{
+  "name": "rebel-roasters",
+  "version": "1.3.0",
+  "description": "Rebel Roasters \u2014 Electron app with roles, menu, orders, and optional Firebase.",
+  "author": "Rebel Roasters",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable --x64",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "28.3.3",
+    "electron-builder": "24.13.3"
+  },
+  "dependencies": {
+    "electron-store": "8.1.0"
+  },
+  "build": {
+    "appId": "com.rebelroasters.app",
+    "productName": "RebelRoasters",
+    "files": [
+      "!**/.git/**",
+      "!**/.github/**",
+      "!**/node_modules/.cache/**",
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "config/**",
+      "assets/**",
+      "LICENSE",
+      "README.md"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "RebelRoasters-${version}-portable.exe"
+    }
+  }
+}
